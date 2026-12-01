@@ -9,9 +9,9 @@
       <div class="conference-grid">
       @for (conference of list; track conference.id) {
      <!---   @if (conference.date >= now) { ---->
-        <article
+        <article 
           class="conference-item"
-          
+          (click)="selectionnerConference(conference)"
         >
           <!-- Pipe uppercase -->
           <h3>{{ conference.title | uppercase }}</h3>
@@ -45,3 +45,5 @@
     </div>
 
  </section>
+<app-conference-details (clicked)="inscription($event)" [conference]="selectedConference">
+</app-conference-details>

@@ -2,21 +2,33 @@ import { Component } from '@angular/core';
 import { Conference } from '../../models/conference';
 import { DatePipe, UpperCasePipe, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ConferenceDetails } from '../../conference-details/conference-details';
+
 
 @Component({
   selector: 'app-conference-list',
-  imports: [UpperCasePipe, DatePipe, NgClass, FormsModule],
+  imports: [UpperCasePipe, DatePipe, NgClass, FormsModule, ConferenceDetails],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
-///////////prosit 1 ////////////////////////////
+///////////Séance 2 : prosit 1 ////////////////////////////
 now! : Date;
-searchTerm!:string="";
-list:Conference[] = [];
+searchTerm!:string;
+list!:Conference[];
+selectedConference : Conference = {
+    id:1,
+    title: 'Ancienne Conference',
+    description: 'Cette conférence est ancienne et ne doit pas être affichée.',
+    date: new Date(2026,7,15),
+    location: 'Tunis',
+    maxParticipants: 40,
+    nbParticipants: 35};
 ngOnInit() {
+  this.now=new Date();
+  this.searchTerm = "";
   //initilaisation de la liste
-  this.list= [
+  this.list=[
   {
     id: 1,
     title: 'Angular 21 Conference',
@@ -72,5 +84,8 @@ couleurBouton(conference: Conference) {
     } else {    
       return 'btn-orange';
     }
+  }
+  selectionnerConference(c:Conference){
+  this.selectedConference=c;
   }
 }
