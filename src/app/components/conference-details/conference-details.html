@@ -1,7 +1,8 @@
 
 
-<article 
+<article  
           class="conference-item"
+          (click)="f()"
           
         >
           <!-- Pipe uppercase -->
@@ -16,5 +17,7 @@
             <strong>Places restantes :</strong>
             {{ conference().maxParticipants - conference().nbParticipants }}   
           </p>
-         <button (click)="f()">s'inscrire</button>
+         <button routerLink="/inscription/{{ conference().id }}/{{ conference().title }}">s'inscrire</button>
+         <!----children-->
+         <button style="background-color: #007bff" [routerLink]="['inscription', conference().id, conference().title]">s'inscrire</button>
 </article>

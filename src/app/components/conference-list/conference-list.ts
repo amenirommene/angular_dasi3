@@ -2,12 +2,12 @@ import { Component } from '@angular/core';
 import { Conference } from '../../models/conference';
 import { DatePipe, UpperCasePipe, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ConferenceDetails } from '../../conference-details/conference-details';
-
+import { ConferenceDetails } from '../conference-details/conference-details';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [UpperCasePipe, DatePipe, NgClass, FormsModule, ConferenceDetails],
+  imports: [UpperCasePipe, DatePipe, NgClass, FormsModule, ConferenceDetails, RouterOutlet],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
