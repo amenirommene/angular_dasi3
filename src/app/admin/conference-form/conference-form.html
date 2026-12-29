@@ -1,9 +1,9 @@
-<form [formGroup]="f">
+<form [formGroup]="f" (ngSubmit)="add()">
     <input formControlName="title">
     @if(f.get('title')?.hasError('required') && f.get('title')?.touched){
     <div>Titre obligatoire</div>
     }
-     @if(title().errors?.['minlength'] && f.get('title')?.touched){
+     @if(title?.errors?.['minlength'] && f.get('title')?.touched){
     <div>Minimim 5 caractères</div>
     }
     <textarea formControlName="description"></textarea>

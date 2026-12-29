@@ -8,4 +8,4 @@ export interface Conference {
   nbParticipants: number;
 }
 
- 
+  
