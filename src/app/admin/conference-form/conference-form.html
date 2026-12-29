@@ -1,0 +1,14 @@
+<form [formGroup]="f">
+    <input formControlName="title">
+    @if(f.get('title')?.hasError('required') && f.get('title')?.touched){
+    <div>Titre obligatoire</div>
+    }
+     @if(title().errors?.['minlength'] && f.get('title')?.touched){
+    <div>Minimim 5 caractères</div>
+    }
+    <textarea formControlName="description"></textarea>
+     @if(f.get('description')?.invalid && f.get('description')?.touched){
+    <div>Description obligatoire</div>
+    }
+    <input type="submit" value="Save" [disabled]="f.invalid">
+</form>
